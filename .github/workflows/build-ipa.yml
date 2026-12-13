@@ -16,6 +16,7 @@ jobs:
 
       - name: Install dependencies and sync iOS
         run: |
+          rm -rf node_modules
           npm install
           npx cap sync ios
 
