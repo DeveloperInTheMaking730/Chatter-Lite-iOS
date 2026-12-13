@@ -1,0 +1,9 @@
+{
+  "appId": "com.chatterlite.app",
+  "appName": "Chatter Lite",
+  "webDir": "www",
+  "server": {
+    "url": "https://chatter-lite.onrender.com",
+    "cleartext": true
+  }
+}
