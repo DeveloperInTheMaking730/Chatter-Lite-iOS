@@ -9,14 +9,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install CocoaPods (if Podfile exists)
+        run: |
+          if [ -f "ios/App/Podfile" ]; then
+            cd ios/App && pod install
+          fi
+
       - name: Build Unsigned Archive
         run: |
-          xcodebuild -workspace ios/App/App.xcworkspace \
-            -scheme App \
-            -configuration Release \
-            -sdk iphoneos \
-            -archivePath build/App.xcarchive \
-            archive CODE_SIGNING_ALLOWED=NO
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            xcodebuild -workspace ios/App/App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -archivePath build/App.xcarchive \
+              archive CODE_SIGNING_ALLOWED=NO
+          else
+            xcodebuild -project ios/App/App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -archivePath build/App.xcarchive \
+              archive CODE_SIGNING_ALLOWED=NO
+          fi
 
       - name: Package IPA
         run: |
